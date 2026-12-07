@@ -1,0 +1,22 @@
+name: assemble-v19
+on:
+  push:
+    paths:
+      - '.github/workflows/assemble_v19.yml'
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat parts_v19/1-v19part_0 parts_v19/1-v19part_1 parts_v19/1-v19part_2 > 1-dars_v19.html
+          sha256sum 1-dars_v19.html
+          wc -c 1-dars_v19.html
+          test "$(sha256sum 1-dars_v19.html | cut -d' ' -f1)" = f52dc87f2c1846b450d3f6acec60fbd6ecec07fa6cd1a64e466803b9154c31c0
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add 1-dars_v19.html
+          git commit -m "Assemble 1-dars_v19.html from parts"
+          git push
