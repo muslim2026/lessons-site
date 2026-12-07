@@ -14,7 +14,7 @@ jobs:
           cat parts_v18/1-v18part_0 parts_v18/1-v18part_1 parts_v18/1-v18part_2 > 1-dars_v18.html
           sha256sum 1-dars_v18.html
           wc -c 1-dars_v18.html
-          test "$(sha256sum 1-dars_v18.html | cut -d' ' -f1)" = 029470a78efa3edd5d54dab4ebd889b59361e659ea1b42c2e303674001d9a986
+          test "$(sha256sum 1-dars_v18.html | cut -d' ' -f1)" = 3ff89f94ef1d0d0e46091b19c327df47dff634e5f42576d55f63049a08dbda44
           git config user.name github-actions
           git config user.email actions@github.com
           git add 1-dars_v18.html
