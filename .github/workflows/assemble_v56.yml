@@ -1,0 +1,22 @@
+name: assemble-v56
+on:
+  push:
+    paths:
+      - '.github/workflows/assemble_v56.yml'
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat parts_v56/1-v56part_0 parts_v56/1-v56part_1 parts_v56/1-v56part_2 > 1-lessons_v56.html
+          sha256sum 1-lessons_v56.html
+          wc -c 1-lessons_v56.html
+          test "$(sha256sum 1-lessons_v56.html | cut -d' ' -f1)" = f76b72aea9851773d6130eb828fdda5dae0a035534db9b889e87fdc639f4b7b7
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add 1-lessons_v56.html
+          git commit -m "Assemble 1-lessons_v56.html from parts"
+          git push
