@@ -1,0 +1,22 @@
+name: assemble-dars-v17
+on:
+  push:
+    paths:
+      - '.github/workflows/assemble_dars_v17.yml'
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat parts_dars_v17/1-d17part_0 parts_dars_v17/1-d17part_1 > 1-dars_v17.html
+          sha256sum 1-dars_v17.html
+          wc -c 1-dars_v17.html
+          test "$(sha256sum 1-dars_v17.html | cut -d' ' -f1)" = fd5535353ec263f4d40aacf4b461ff590dc8e016bb0c2a6c192fd61ffadde44b
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add 1-dars_v17.html
+          git commit -m "Assemble 1-dars_v17.html from parts"
+          git push
