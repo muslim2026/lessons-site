@@ -1,7 +1,7 @@
 # Quiz hardening on site 1 (lessons-site): progress and what is missing
 
 Scope: site 1 (root, files 1-lessons_vNN.html), 1,599 quiz questions (in-part quizzes, per-axis finals, per-lesson finals) across sarf, logic, arud, moroc, crit, fr, tafsir, plus the tafsir continuous-review mode. Site 2 (/dars/) and site 3 were not touched.
-Baseline: v61. Latest published: v71 (root index.html opens v71).
+Baseline: v61. Latest published: v72 (root index.html opens v71).
 
 ## Versions (one targeted change each)
 - v62: rewrote wrong options of the 14 worst length-giveaway questions (ranked 0-13), each with its own reason.
@@ -13,6 +13,7 @@ Baseline: v61. Latest published: v71 (root index.html opens v71).
 - v68: 11 tafsir questions with a milder length tell (hand-written).
 - v69: 14 more tafsir questions (hand-written).
 - v70: 3,059 identical placeholder reasons on wrong options in the finals replaced by option-specific correction lines. MACHINE-GENERATED from the correct answer ("what is wrong, what is right"); they do not explain why the wrong option is tempting. Hand-written reasons are optional later work.
+- v72: 11 more tafsir questions (hand-written, the FIN/FINL short wrong options). Resumed after a pause ordered at 20:57.
 - v71: 11 arud/moroc questions with short, obviously wrong options (hand-written).
 
 ## Counts
