@@ -346,6 +346,7 @@ const qs=document.getElementById('qs');
 
 Q.forEach(function(q){
   var card=h('div','qcard');
+  qs.appendChild(card);
   var top=h('div','qtop');
   top.appendChild(h('span','qnum','السؤال '+q.n));
   top.appendChild(h('span','qcat',q.cat));
