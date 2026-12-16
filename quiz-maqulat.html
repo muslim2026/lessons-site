@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار المقولات العشر — المنطق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy950:#081c31; --navy900:#0e2a47; --navy800:#123a63; --navy700:#1d4e89; --navy600:#2d6cb5;
+  --b50:#f4f8fb; --b100:#e9f0f7; --b200:#d6e3f0; --b300:#bfd0e2; --b400:#9db6d0;
+  --gold:#c9a441; --gold2:#d4b45a; --gold3:#e2c878; --goldbg:#f7eed7; --goldtx:#8a6d1f;
+  --tx:#142840; --tx2:#41608a; --mut:#6b86a3; --ice:#eaf2fa;
+  --green:#1e7d4f; --greenbg:#e6f4ec; --red:#b3372e; --redbg:#fbeae8;
+  --f-head:'Cairo','Amiri',sans-serif; --f-body:'Amiri','Cairo',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--f-body);background:var(--b100);color:var(--tx);line-height:1.9}
+h1,h2,h3,h4,.hfont{font-family:var(--f-head)}
+button{font-family:var(--f-head);cursor:pointer}
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy950);border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:12px;padding:9px 18px;min-height:52px;flex-wrap:wrap}
+.topbar .brand{font-family:var(--f-head);font-weight:800;color:#fff;font-size:18px}
+.topbar .brand em{color:var(--gold2);font-style:normal}
+.topbar .where{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--b300)}
+.topbar .spacer{flex:1}
+.topbar .tally{font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--gold3);background:rgba(201,164,65,.14);border:1px solid rgba(201,164,65,.5);border-radius:8px;padding:3px 12px;white-space:nowrap}
+.pbar{position:sticky;top:52px;z-index:49;height:5px;background:var(--b200)}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s}
+.hero{background:linear-gradient(160deg,var(--navy950) 0%,var(--navy800) 70%,var(--navy700) 100%);color:#fff;padding:44px 20px 40px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;width:32px;height:32px;border:3px solid var(--gold);opacity:.5}
+.hero::before{top:14px;right:14px;border-left:none;border-bottom:none}
+.hero::after{bottom:14px;left:14px;border-right:none;border-top:none}
+.hero .kicker{display:inline-block;background:rgba(201,164,65,.16);border:1px solid var(--gold);color:var(--gold3);border-radius:999px;padding:3px 16px;font-family:var(--f-head);font-weight:700;font-size:13px}
+.hero h1{font-size:clamp(24px,4.4vw,40px);font-weight:900;margin:14px 0 8px;line-height:1.5}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p.sub{max-width:720px;color:var(--b200);font-size:clamp(15px,1.9vw,18px)}
+.hero .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .meta span{background:rgba(255,255,255,.07);border:1px dashed var(--b400);color:var(--b100);border-radius:8px;padding:4px 12px;font-family:var(--f-head);font-size:12.5px;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 70px}
+.howto{background:#fff;border:1px solid var(--b200);border-top:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin:-22px 0 22px;position:relative;z-index:2;box-shadow:0 6px 18px rgba(8,28,49,.08);font-size:16.5px;color:var(--tx2)}
+.howto b{font-family:var(--f-head);color:var(--navy900)}
+.qcard{background:#fff;border:1px solid var(--b200);border-top:4px solid var(--navy800);border-radius:16px;padding:16px 18px 18px;margin:0 0 18px;box-shadow:0 6px 20px rgba(8,28,49,.07)}
+.qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{font-family:var(--f-head);font-weight:800;font-size:12.5px;color:#fff;background:var(--navy800);border-radius:8px;padding:2px 10px}
+.qcat{font-family:var(--f-head);font-weight:800;font-size:12.5px;color:var(--goldtx);background:var(--goldbg);border:1px solid var(--gold);border-radius:99px;padding:1px 12px}
+.qsrc{margin-right:auto;font-family:var(--f-head);font-size:11.5px;color:var(--mut);font-weight:600}
+.stem{font-family:var(--f-body);font-size:clamp(20px,2.7vw,24px);font-weight:700;color:var(--navy900);background:var(--ice);border:1.5px dashed var(--b400);border-radius:12px;padding:9px 14px;margin:0 0 12px;line-height:2}
+.prompt{font-family:var(--f-head);font-size:clamp(16px,2.2vw,18.5px);font-weight:800;color:var(--navy900);line-height:1.85;margin-bottom:12px}
+.hidden-box{background:#eef2f8;border:1.5px dashed #a9b8cc;border-radius:12px;padding:14px;text-align:center;color:#5b6d86;font-family:var(--f-head);font-size:14px}
+.hidden-box p{margin-bottom:10px;font-weight:700}
+.reveal{background:var(--navy800);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-weight:800;font-size:15px}
+.reveal:hover{background:var(--navy700)}
+.opts{display:none}
+.opts.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.opt{display:block;width:100%;text-align:right;background:var(--b50);border:1.5px solid var(--b200);border-radius:10px;padding:11px 15px;margin-bottom:9px;font-family:var(--f-body);font-size:clamp(16.5px,2.1vw,18px);color:var(--tx);line-height:1.85;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--navy600);background:var(--ice)}
+.opt:disabled{cursor:default}
+.opt .letter{display:inline-block;font-family:var(--f-head);font-weight:800;color:var(--navy600);margin-left:10px;font-size:15px}
+.opt .pick{display:none;font-family:var(--f-head);font-weight:800;font-size:12px;color:#fff;background:var(--navy600);border-radius:6px;padding:1px 8px;margin-right:8px}
+.opt.picked{border-color:var(--navy600);background:var(--ice)}
+.opt.picked .pick{display:inline-block}
+.opt.correct{background:var(--greenbg);border-color:var(--green)}
+.opt.correct .letter{color:var(--green)}
+.opt.wrong{background:var(--redbg);border-color:var(--red)}
+.opt.wrong .letter{color:var(--red)}
+.opt .why{display:none;font-size:15px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--b300);color:var(--tx2);line-height:1.85;font-family:var(--f-body)}
+.opt.reveal-why .why{display:block}
+.opt .verdict{font-family:var(--f-head);font-weight:800;font-size:12px;border-radius:6px;padding:1px 9px;margin-left:6px;display:none}
+.opt.correct .verdict{display:inline-block;background:var(--green);color:#fff}
+.opt.wrong .verdict{display:inline-block;background:var(--red);color:#fff}
+.opt.neutral .verdict{display:inline-block;background:var(--b300);color:var(--navy800)}
+.checkbtn{width:100%;background:var(--gold);color:var(--navy900);border:none;border-radius:10px;padding:11px;font-weight:900;font-size:15.5px;margin-bottom:9px}
+.checkbtn:hover{background:var(--gold2)}
+.vbox{display:none;margin:10px 0 12px;border-radius:12px;padding:11px 15px;font-size:16.5px;line-height:1.9}
+.vbox.on{display:block}
+.vbox.good{background:var(--greenbg);border:1.5px solid var(--green);color:#0b5a30}
+.vbox.bad{background:var(--redbg);border:1.5px solid var(--red);color:#8a251c}
+.vbox b{font-family:var(--f-head)}
+.rule{display:none;margin:4px 0 0;background:var(--goldbg);border:1px solid var(--gold);border-right:5px solid var(--gold);border-radius:10px;padding:9px 14px;font-size:15.5px;color:#5e4a12;line-height:1.9}
+.rule.on{display:block}
+.rule b{font-family:var(--f-head);color:var(--goldtx)}
+.result{background:linear-gradient(165deg,var(--navy900),var(--navy800));color:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:22px;margin-top:10px;box-shadow:0 12px 34px rgba(8,28,49,.25)}
+.result h2{font-family:var(--f-head);font-size:22px;font-weight:900;color:var(--gold3);margin-bottom:6px}
+.result .score{font-family:var(--f-head);font-size:40px;font-weight:900;line-height:1.3}
+.result .score small{font-size:16px;color:var(--b300);font-weight:700}
+.result p{color:var(--b200);font-size:16px;margin:6px 0 0}
+.result .miss{margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--b100);line-height:1.9}
+.result .miss b{font-family:var(--f-head);color:var(--gold3)}
+.result button{margin-top:14px;background:var(--gold);color:var(--navy900);border:none;border-radius:10px;padding:10px 22px;font-weight:900;font-size:15px}
+footer{background:var(--navy950);color:var(--b300);text-align:center;padding:18px;font-size:13.5px;border-top:2px solid var(--gold);font-family:var(--f-head)}
+footer b{color:var(--gold2)}
+@media(max-width:560px){
+  .topbar .where{display:none}
+  .qcard{padding:13px 13px 15px;border-radius:13px}
+  .opt{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">منصة <em>الدروس</em></span>
+  <span class="where">المنطق — المقولات العشر</span>
+  <span class="spacer"></span>
+  <span class="tally" id="tally">أُجبت 0 من 33 · صحيح 0</span>
+</div>
+<div class="pbar"><i id="pfill"></i></div>
+
+<header class="hero">
+  <span class="kicker">اختبار واحد متصل · المحاضرات 5 — 12</span>
+  <h1>المقولات <em>العشر</em>: استخرج المقولة من المثال</h1>
+  <p class="sub">33 سؤالًا مرتّبة على المقولات: الجوهر، الكم، الكيف، الإضافة، الأين، المتى، الوضع، الملك، الفعل، الانفعال. كل سؤال يعطيك مثالًا أو عبارة، والمطلوب أن تحدّد المقولة أو المقولات الحاضرة فيه.</p>
+  <div class="meta">
+    <span>الاختيارات مخفية أولًا</span>
+    <span>تفسير لكل اختيار</span>
+    <span>القاعدة بعد كل جواب</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="howto"><b>كيف تشتغل:</b> اقرأ المثال وحاول أن تجيب في رأسك قبل أن تكشف الاختيارات. اضغط «إظهار الاختيارات»، ثم اختر. بعد كل جواب يظهر تحت كل اختيار سببُه: لماذا هو خطأ، ولماذا الصحيح صحيح، مع القاعدة من المحاضرة.</div>
+  <div id="qs"></div>
+  <div class="result" id="result" style="display:none">
+    <h2>النتيجة</h2>
+    <div class="score" id="rscore">0 / 33</div>
+    <p id="rmsg"></p>
+    <div class="miss" id="rmiss"></div>
+    <button onclick="location.reload()">إعادة الاختبار من الأول</button>
+  </div>
+</main>
+
+<footer>اختبار على <b>مقولات المنطق العشر</b> · مبني على محاضرات وحدة المنطق (5 — 12)</footer>
+
+<script>
+const Q = [
+{n:1,cat:"الجوهر",src:"المحاضرة 7",stem:"«زيد إنسان»",prompt:"«إنسان» في هذه القضية: أيّ مقولة؟",options:[
+ {t:"جوهر أول",ok:false,why:"الجوهر الأول هو الفرد المعين نفسه، أي «زيد المشار إليه»، لا الكلي الذي يُحمل عليه."},
+ {t:"جوهر ثانٍ",ok:true,why:"الإنسانية معنى كلي يُحمل على الجوهر الأول ويكشف حقيقته، ويقبل الحمل على أفراد متعددين."},
+ {t:"عرض",ok:false,why:"العرض يقال في الموضوع ولا يقال عليه، والإنسانية جزء من حقيقة زيد لا صفة عارضة فيه."},
+ {t:"كيف",ok:false,why:"الكيف صفة تتعلق بالجوهر، والإنسانية ليست صفة زائدة على زيد بل جزء من ماهيته."}],
+ rule:"<b>القاعدة:</b> لا يُحمل شيء على موضوع إلا إذا قبل التعدد. الجوهر الأول فرد معين، والجوهر الثاني كلي يُحمل عليه."},
+{n:2,cat:"الجوهر",src:"المحاضرة 8",stem:"«الفرس حيوان»",prompt:"ما علاقة المحمول بالموضوع هنا؟",options:[
+ {t:"يقال في الموضوع",ok:false,why:"الحيوانية جزء من حقيقة الفرس، وليست وصفًا يمكن زواله مع بقاء حقيقته."},
+ {t:"يقال على الموضوع",ok:true,why:"المحمول جزء من حقيقة الموضوع وماهيته، ويُستعمل لتعريفه؛ وهذا شأن الجواهر الثواني."},
+ {t:"لا يقال عليه ولا فيه",ok:false,why:"هذه حال الجوهر الأول (لا/لا)، والفرس هنا موضوع لا محمول."},
+ {t:"إضافة",ok:false,why:"الإضافة نسبة بين متضايفين، وليست حمل كلي على فرد."}],
+ rule:"<b>القاعدة:</b> يقال على الموضوع إذا كان المحمول جزءًا من الحقيقة؛ ويقال في الموضوع إذا أمكن للموضوع التخلص منه مع بقائه على حقيقته."},
+{n:3,cat:"الجوهر",src:"المحاضرة 8",stem:"«زيد عمر بن الخطاب»",prompt:"لماذا لا يستقيم هذا الحمل؟",options:[
+ {t:"لأن عمرًا عرض",ok:false,why:"عمر جوهر أول، أي شخص معين، وليس عرضًا قائمًا في غيره."},
+ {t:"لأن عمر شخص معين لا يقبل التعدد",ok:true,why:"المحمول يجب أن يقبل الحمل على أفراد متعددين، وعمر فرد واحد لا يقبل التعدد، فلا يصح محمولًا على زيد."},
+ {t:"لأن الجوهر الأول لا يكون موضوعًا",ok:false,why:"الجوهر الأول يكون موضوعًا: «عائشة إنسان، حيوان، نامٍ، جسم»."},
+ {t:"لأن الحمل يحتاج أداة لفظية",ok:false,why:"الحمل علاقة منطقية بين موضوع ومحمول، وليست أداة لفظية."}],
+ rule:"<b>القاعدة:</b> شرط الحمل قبول التعدد: ما لا يقبل التعدد لا يكون محمولًا."},
+{n:4,cat:"الجوهر",src:"المحاضرة 7",stem:"«العلم» في مثال المحاضرة",prompt:"أيّ تعليل يوافق ما ورد في المحاضرة على اعتباره جوهرًا؟",options:[
+ {t:"لأنه صفة قائمة بالعالم",ok:false,why:"هذا التعليل يجعله عرضًا، والمحاضرة تعتبره جوهرًا في المثال."},
+ {t:"لأن وجوده لا يتوقف على شخص معين يحمله",ok:true,why:"فوجود علم النحو ليس متوقفًا على وجود نحوي بعينه، وهذا هو معنى استقلال الجوهر."},
+ {t:"لأنه كيف نفساني بالاتفاق",ok:false,why:"الكيف النفساني هو المشهور عند المشائين، والمحاضرة تنبّه إلى الخلاف ولصدر المتألهين قول خاص."},
+ {t:"لأنه لا يقبل القسمة",ok:false,why:"عدم قبول القسمة من تعريف الكيف العدمي، ولا يصلح دليلًا على الجوهرية."}],
+ rule:"<b>القاعدة:</b> الجوهر ما لا يتوقف تحققه على الكون في غيره؛ مع تنبيه المحاضرة: المشهور أن العلم الحصولي من الكيف النفساني."},
+{n:5,cat:"الكم",src:"المحاضرة 9",stem:"مسطرة طولها 20 سم، قسّم العقل طولها إلى 10 و10",prompt:"ما الذي انقسم فعلًا؟",options:[
+ {t:"جسم المسطرة",ok:false,why:"القسمة وهمية؛ لو قسمنا الجسم ماديًا إلى نصفين لما بقي على حقيقته."},
+ {t:"مقدار الطول، وهو الكم",ok:true,why:"الذي انقسم في التصور هو مقدار الطول لا جسم المسطرة؛ والكم ما يقبل القسمة بالوهم."},
+ {t:"الوضع",ok:false,why:"الوضع هيئة الجسم من حيث وضع أجزائه ونسبتها إلى الخارج، لا مقدار يقبل القسمة."},
+ {t:"الكيف",ok:false,why:"الكيف لا يقبل القسمة أصلًا؛ تعريفه العدمي: ما لا يقبل القسمة ولا النسبة."}],
+ rule:"<b>القاعدة:</b> القسمة الوهمية: العقل يقسّم المقدار من غير أن يقسّم الجسم ماديًا ولا تفسد حقيقته."},
+{n:6,cat:"الكم",src:"المحاضرة 9",stem:"«العدد أربعة: ثلاثة وواحد»",prompt:"أي قسم من الكم هذا؟",options:[
+ {t:"كم متصل",ok:false,why:"المتصل ما بين أجزائه حد مشترك، كالخط والسطح والجسم التعليمي."},
+ {t:"كم منفصل",ok:true,why:"المنفصل ما لا يوجد بين أجزائه حد مشترك؛ فالثلاثة والواحد منفصلان بلا نقطة مشتركة."},
+ {t:"كيف كمي",ok:false,why:"الكيف الكمي أوصاف تُستعمل في الكم كزوجي ومستقيم ومربع، لا نفس العدد."},
+ {t:"جوهر",ok:false,why:"العدد مقدار، والمقدار من الكم لا من الجوهر."}],
+ rule:"<b>القاعدة:</b> الحد المشترك هو الفارق: نقطة للخط، وخط للسطح، وسطح للجسم التعليمي."},
+{n:7,cat:"الكم",src:"المحاضرة 10",stem:"خواص الكم",prompt:"أيّ خاصية ينفرد بها الكم؟",options:[
+ {t:"قبول الشدة والضعف",ok:false,why:"الشدة والضعف من باب الكيف؛ لا نقول: العدد سبعة أقوى من خمسة."},
+ {t:"الاتصاف بالمساوي واللامساوي",ok:true,why:"هي الخاصية التي ينفرد بها الكم: ثلاثة تساوي اثنين زائد واحد، وسبعة لا تساوي أربعة."},
+ {t:"قبول التضاد",ok:false,why:"لا ضد للكم؛ اختلاف المقادير لا يعني تضادًا بينها."},
+ {t:"عدم قبول القسمة",ok:false,why:"الكم يقبل القسمة الوهمية، وما لا يقبلها لا يسمى كمًّا."}],
+ rule:"<b>القاعدة:</b> خواص الكم: لا ضد له، يقبل القسمة الوهمية، يقبل الزيادة والنقص، لا يقبل الشدة والضعف، وينفرد بالمساوي واللامساوي."},
+{n:8,cat:"الكم",src:"المحاضرة 10",stem:"أي هذه المقادير كم متصل غير قار؟",prompt:"اختر الواحد الصحيح.",options:[
+ {t:"سطح الكتاب",ok:false,why:"سطح الكتاب متصل قار: جهتان، وأجزاؤه مجتمعة في الوجود."},
+ {t:"الزمان",ok:true,why:"أجزاؤه الماضي والحاضر والمستقبل لا تجتمع في وقت واحد، فهو سيال غير قار."},
+ {t:"العدد سبعة",ok:false,why:"العدد منفصل لا متصل، فلا حد مشترك بين أجزائه."},
+ {t:"الأسطوانة",ok:false,why:"الأسطوانة جسم تعليمي: متصل قار في ثلاث جهات."}],
+ rule:"<b>القاعدة:</b> القار تجتمع أجزاؤه المفروضة (الخط والسطح والجسم التعليمي)، وغير القار يسيل (الزمان)."},
+{n:9,cat:"الكيف",src:"المحاضرة 10",stem:"«حلاوة العسل»",prompt:"أي قسم من الكيف؟",options:[
+ {t:"كيف حسي راسخ",ok:true,why:"يُدرك بالحس وهو ثابت في محله، فهو من الحسيات الانفعالية الراسخة."},
+ {t:"كيف حسي سريع الزوال",ok:false,why:"سريع الزوال كحمرة الخجل وصفرة الخوف، والحلاوة راسخة."},
+ {t:"كيف نفسي",ok:false,why:"النفسي ما يتعلق بباطن الإنسان كالحزن والغضب، لا ما يُدرك بالذوق."},
+ {t:"كيف استعدادي",ok:false,why:"الاستعدادي ما يجعل الشيء قابلًا أو غير قابل، ومعروضه المادة."}],
+ rule:"<b>القاعدة:</b> الكيف الحسي قسمان: حسيات انفعالية راسخة، وحسيات انفعال سريعة الزوال."},
+{n:10,cat:"الكيف",src:"المحاضرة 10",stem:"«حمرة الخجل وصفرة الخوف»",prompt:"أي قسم من الكيف؟",options:[
+ {t:"كيف حسي راسخ",ok:false,why:"الراسخ كحلاوة العسل؛ وهذه تزول بزوال الانفعال."},
+ {t:"كيف حسي سريع الزوال",ok:true,why:"هي حسيات انفعال تظهر بالعارض وتزول سريعًا، فليست راسخة."},
+ {t:"كيف كمي",ok:false,why:"الكيف الكمي أوصاف تُستعمل في الكم كزوجي ومستقيم."},
+ {t:"وضع",ok:false,why:"الوضع هيئة باعتبار نسبة الأجزاء إلى بعضها وإلى الخارج، لا لون عارض."}],
+ rule:"<b>القاعدة:</b> العبرة في الحسي: هل الوصف راسخ في محله أم سريع الزوال؟"},
+{n:11,cat:"الكيف",src:"المحاضرة 10",stem:"«من يتصف بالغضب فتزول حاله»",prompt:"الغضب في هذا التعبير:",options:[
+ {t:"حالية",ok:true,why:"الحالية غير ثابتة، تزول فيزول الغضب ويبقى الإنسان على حقيقته."},
+ {t:"ملكة",ok:false,why:"الملكة مكتسبة بالتعود وثابتة نسبيًا، كالحلم والشجاعة، لا حالة عارضة تزول."},
+ {t:"كيف كمي",ok:false,why:"الكيف الكمي أوصاف خاصة بالكم، والغضب ليس منها."},
+ {t:"كيف حسي",ok:false,why:"الغضب من باطن الإنسان، ولا ينفذ إليه الإدراك الحسي إلا بآثاره."}],
+ rule:"<b>القاعدة:</b> الحالية غير ثابتة، والملكة مكتسبة بالتعود، وقد ترقى الحالية إلى الملكة كالإدمان."},
+{n:12,cat:"الكيف",src:"المحاضرة 10",stem:"«ستة عدد زوجي، والخط مستقيم، وسطح مربع»",prompt:"أي قسم من الكيف؟",options:[
+ {t:"كيف كمي",ok:true,why:"هذه أوصاف لا تُستعمل إلا في الكم: الزوجية للعدد، والاستقامة للخط، والتربيع للسطح."},
+ {t:"كم منفصل",ok:false,why:"العدد نفسه كم منفصل، لكن السؤال عن الوصف العارض عليه، وهو كيف كمي."},
+ {t:"كيف حسي",ok:false,why:"لا يُدرك شيء من الزوجية والاستقامة بالحس المباشر."},
+ {t:"وضع",ok:false,why:"الوضع هيئة أجزاء الجسم ونسبتها إلى الخارج، وهذه أوصاف كم لا هيئات."}],
+ rule:"<b>القاعدة:</b> الكيف الكمي: أوصاف خاصة بالكم (زوجي، مستقيم، مربع، مكعب)."},
+{n:13,cat:"الكيف",src:"المحاضرة 10",stem:"«الإنسان له قابلية الصبر والتعلم»",prompt:"أي قسم من الكيف؟",options:[
+ {t:"كيف استعدادي",ok:true,why:"الاستعدادي ما يجعل الشيء قابلًا لما يعود له، ومعروضه المادة؛ وهذه قابلية في الإنسان."},
+ {t:"كيف نفسي",ok:false,why:"النفسي حالات باطنية كالحزن والغضب، لا قابلية واستعداد."},
+ {t:"كيف حسي",ok:false,why:"القابلية لا تُدرك بالحواس، وإنما تُعرف بآثارها."},
+ {t:"فعل",ok:false,why:"الفعل أثر يحدثه الشيء في محل على جهة التدرج، لا استعداد في المادة."}],
+ rule:"<b>القاعدة:</b> الكيف الاستعدادي يسمى القوة واللاقوة، ومعروضه المادة، كقابلية الإنسان للصبر والتعلم."}
+,
+{n:14,cat:"الإضافة",src:"المحاضرة 11",stem:"«الأبوة لا تُعقل إلا بالبنوة»",prompt:"أي مقولة؟",options:[
+ {t:"الإضافة",ok:true,why:"نسبة متكررة لا تُعقل إحدى جهتيهما إلا بالقياس إلى الأخرى، ولذلك تسمى أم النسب."},
+ {t:"الكيف",ok:false,why:"الكيف صفة قائمة بالجوهر، والأبوة نسبة بين طرفين لا صفة في محل."},
+ {t:"الوضع",ok:false,why:"الوضع هيئة أجزاء الجسم ونسبتها إلى الخارج، لا نسبة بين شخصين."},
+ {t:"الملك",ok:false,why:"الملك هيئة بسبب الإحاطة والانتقال، وليست نسبة متكررة بين متضايفين."}],
+ rule:"<b>القاعدة:</b> الإضافة أم النسب: النسبة التي لا تُعقل إلا بالقياس إلى نسبة أخرى، كالأبوة والبنوة."},
+{n:15,cat:"الإضافة",src:"المحاضرة 11",stem:"«الأعلى» و«العلوية»",prompt:"ما الفرق بينهما؟",options:[
+ {t:"كلاهما أين",ok:false,why:"العلو أين، أما العلوية فهي الإضافة العارضة له، لا أين آخر."},
+ {t:"«الأعلى» أين، و«العلوية» إضافة عارضة له",ok:true,why:"الإضافة تعرض على المقولات؛ فالعلو من باب الأين، والعلوية إضافة عارضة عليه."},
+ {t:"«الأعلى» إضافة و«العلوية» أين",ok:false,why:"هذا مقلوب: الأعلى هيئة مكانية، والعلوية نسبتها إلى غيره."},
+ {t:"كلاهما إضافة",ok:false,why:"لو كان الأعلى إضافة لما كان أينًا، والمحاضرة تعده من باب الأين."}],
+ rule:"<b>القاعدة:</b> الإضافة تعرض على جميع المقولات: الأبوة للجوهر، الصغر للكم المتصل، القلة للمنفصل، الأحرية للكيف، الأعلى للأين، الأقدم للمتى، الأكسى للملك."},
+{n:16,cat:"الإضافة",src:"المحاضرة 11",stem:"«محمد أخو زيد»",prompt:"أي قسم من أقسام الإضافة؟",options:[
+ {t:"المتغايرة من الجانبين",ok:false,why:"المتغايرة كالأبوة والبنوة: مفهوم كل طرف ومصداقه مختلف عن الآخر."},
+ {t:"الانتزاعية",ok:false,why:"الانتزاعية نسبة منتزعة بين مضافين، كالمصدر المنتزع من المشتقات."},
+ {t:"المتماثلة من الجانبين",ok:true,why:"الأخوة والصداقة مفهومهما ومصداقهما متماثلان، ولا مزية لأحد الطرفين."},
+ {t:"الإشراقية",ok:false,why:"الإشراقية كون المضاف إليه أفاض نور وجوده على المضاف، وهذا في الخالق والمخلوق."}],
+ rule:"<b>القاعدة:</b> التقسيم الأول ثلاثة: متغايرة، انتزاعية، متماثلة؛ والثاني اثنان: مقولية وإشراقية. وخاصيتا الإضافة: التكافؤ وانعكاس المتضايفين."},
+{n:17,cat:"الأين",src:"المحاضرة 9",stem:"«الكتاب في البيت»",prompt:"أي مقولة؟",options:[
+ {t:"الأين",ok:true,why:"هيئة تعرض للجسم بالنظر إلى مكانه أو محله؛ فالسؤال «أين يوجد؟» سؤال عن الأين."},
+ {t:"المتى",ok:false,why:"المتى هيئة بالنسبة إلى زمن مخصوص، و«في البيت» مكان لا زمن."},
+ {t:"الوضع",ok:false,why:"الوضع هيئة أجزاء الجسم ونسبتها إلى بعضها وإلى الخارج، لا محل وجوده."},
+ {t:"الملك",ok:false,why:"الملك بسبب الإحاطة والانتقال؛ وكون الكتاب في البيت ليس ملكًا."}],
+ rule:"<b>القاعدة:</b> الأين علاقة المكان وليس المكان: نسبة بين المكان والكائن."},
+{n:18,cat:"الأين",src:"المحاضرة 11",stem:"المدرج تحل فيه مجموعة أجسام",prompt:"أي قسم من الأين؟",options:[
+ {t:"أين حقيقي",ok:false,why:"الحقيقي تتحقق فيه المماسة ولا يقبل التعدد: لا يحل في مكان واحد جسمان."},
+ {t:"أين إضافي",ok:true,why:"المكان الأوسع لا تتحقق فيه المماسة ويقبل التعدد، ويسمى أينًا مجازًا."},
+ {t:"متى إضافي",ok:false,why:"المتى تتعلق بالزمن لا بالمكان."},
+ {t:"حيز",ok:false,why:"الحيز ما يفترضه العقل فارغًا، وليس أينًا محسوبًا."}],
+ rule:"<b>القاعدة:</b> الأين الحقيقي لا يقبل التعدد، والإضافي يقبله؛ والأين الواحد لا يتعدد لكنه يتجدد ويتمدد."},
+{n:19,cat:"الأين",src:"المحاضرة 11",stem:"«الأين علاقة المكان وليس المكان»",prompt:"أي تعبير يوافق المحاضرة؟",options:[
+ {t:"الأين هو المكان نفسه",ok:false,why:"هذا من مزالق الدرس: الأين هيئة ونسبة، لا المكان."},
+ {t:"الأين نسبة بين المكان والكائن",ok:true,why:"الأين علاقة المكان وليس المكان؛ فهو نسبة بين المكان والكائن."},
+ {t:"الحيز هو المكان المحسوس",ok:false,why:"الحيز ما يفترضه العقل فارغًا، والمكان محل الاعتماد بالمماسة."},
+ {t:"الأين جوهر",ok:false,why:"الأين من المقولات النسبية، لا من الجواهر."}],
+ rule:"<b>القاعدة:</b> المكان محل الاعتماد الذي يقع عليه بالمماسة، والحيز ما يفترضه العقل فارغًا، والأين نسبة بين المكان والكائن."},
+{n:20,cat:"الأين",src:"المحاضرة 11",multi:true,stem:"«سطح الأرض بالنسبة للواقف عليه كم متصل، وباعتبار ما تحته جسم تعليمي، وباعتبار ذاته جوهر»",prompt:"اختر كل المقولات التي تصح في هذه الاعتبارات (أكثر من جواب).",options:[
+ {t:"الكم",ok:true,why:"من جهة امتداده: سطح متصل يقبل القسمة في جهتين، فيكون كمًّا متصلًا قارًّا."},
+ {t:"الجوهر",ok:true,why:"من جهة ذاته: سطح الأرض شيء قائم بنفسه، فهو جوهر."},
+ {t:"الكيف",ok:false,why:"لا وصف كيفي في الاعتبارات المذكورة (لا لون ولا حلاوة ولا استعداد)."},
+ {t:"الوضع",ok:false,why:"لا نسبة لأجزائه إلى الخارج في هذه الاعتبارات، والوضع مقولة مركبة من صلتين."}],
+ rule:"<b>القاعدة:</b> تعدد الاعتبارات تعدد في الأحكام، وإذا تغيرت الاعتبارات فلا تضاد؛ وجسم تعليمي مقابل الجسم الطبيعي."},
+{n:21,cat:"المتى",src:"المحاضرة 12",stem:"«محاضرة من الثامنة إلى التاسعة»",prompt:"أي قسم من المتى؟",options:[
+ {t:"متى حقيقي",ok:true,why:"الزمن النفسي تتحقق فيه المطابقة ابتداءً وانتهاءً، فالمدة مساوية للحدث."},
+ {t:"متى إضافي",ok:false,why:"الإضافي زمن أوسع لا مطابقة فيه، كقولنا: ليلة القدر في شهر رمضان."},
+ {t:"أين",ok:false,why:"الأين يتعلق بالمكان، والمثال يتعلق بالزمن."},
+ {t:"كم متصل",ok:false,why:"الزمان كم متصل غير قار، لكن السؤال عن الهيئة الزمنية المخصوصة، وهي المتى."}],
+ rule:"<b>القاعدة:</b> المتى الحقيقي: الزمن النفسي الذي تتحقق فيه المطابقة، كمثال ﴿سلام هي حتى مطلع الفجر﴾."},
+{n:22,cat:"المتى",src:"المحاضرة 12",stem:"«الحرب العالمية الثانية وقعت في القرن العشرين»",prompt:"أي قسم من المتى؟",options:[
+ {t:"متى حقيقي",ok:false,why:"لم تدم الحرب قرنًا كاملًا، فلا مطابقة بين الزمن والحدث."},
+ {t:"متى إضافي",ok:true,why:"القرن أوسع من الحدث، فهو زمن إضافي لا تتحقق فيه المطابقة."},
+ {t:"أين إضافي",ok:false,why:"الأين يتعلق بالمكان، والقرن زمن."},
+ {t:"وضع",ok:false,why:"الوضع هيئة أجزاء الجسم ونسبتها إلى الخارج."}],
+ rule:"<b>القاعدة:</b> المتى الإضافي: الزمن الأوسع الذي لا تتحقق فيه المطابقة."},
+{n:23,cat:"المتى",src:"المحاضرة 12",stem:"الفروق الأربعة بين الأين والمتى",prompt:"أي عبارة صحيحة في الفرق بينهما؟",options:[
+ {t:"المتى الحقيقي يقبل التعدد، والأين الحقيقي لا يقبل",ok:true,why:"تقع أحداث كثيرة في لحظة واحدة، ولا يحل جسمان في مكان واحد؛ والقاعدة: المجردات تقبل التعدد والحسيات لا تقبله."},
+ {t:"أجزاء المتى تنتقل مع بقائها",ok:false,why:"أجزاء المتى تنتقل مع فنائها، وأجزاء الأين مع بقائها."},
+ {t:"الأين مقولة عقلية والمتى حسية",ok:false,why:"هذا معكوس: الأين مقولة حسية والمتى عقلية."},
+ {t:"أجزاء المتى مجتمعة",ok:false,why:"أجزاء المتى متفرقة، وأجزاء الأين مجتمعة."}],
+ rule:"<b>القاعدة:</b> الفروق الأربعة: الانتقال مع البقاء أو الفناء، الحسي أو العقلي، قبول التعدد، الاجتماع أو التفرق."}
+,
+{n:24,cat:"الوضع",src:"المحاضرة 6",stem:"«زيد جالس»",prompt:"أي مقولة؟",options:[
+ {t:"الوضع",ok:true,why:"هيئة تعرض للشيء باعتبار نسبة أجزائه بعضها إلى بعض ونسبته إلى الخارج؛ والجلوس هيئة أجزاء الجسم."},
+ {t:"الكيف",ok:false,why:"الكيف صفة تتعلق بالجوهر قد تكون ملازمة، والجلوس يزول بالقيام من غير أن تتغير الحقيقة."},
+ {t:"الأين",ok:false,why:"الأين نسبة إلى محل المماسة، والجلوس نسبة الأجزاء بعضها إلى بعض."},
+ {t:"الفعل",ok:false,why:"الفعل أثر يحدثه الشيء في محل على جهة التدرج، والجلوس هيئة."}],
+ rule:"<b>القاعدة:</b> الوضع هيئة تعرض للشيء باعتبار نسبة أجزائه بعضها إلى بعض ونسبته إلى الخارج، فهو مقولة مركبة."},
+{n:25,cat:"الوضع",src:"المحاضرة 12",stem:"الوضع مقولة مركبة",prompt:"من أي صلتين تركب؟",options:[
+ {t:"صلة داخلية وصلة خارجية",ok:true,why:"الداخلية علاقة الأجزاء بعضها ببعض، والخارجية علاقتها بالخارج."},
+ {t:"مماسة وحيز",ok:false,why:"هذا من أمر الأين، لا من صلتي الوضع."},
+ {t:"إحاطة وانتقال",ok:false,why:"هذان شرطا الملك التام، لا صلنا الوضع."},
+ {t:"قوة ولاقوة",ok:false,why:"هذان في الكيف الاستعدادي."}],
+ rule:"<b>القاعدة:</b> الوضع لا علاقة له بالانفعال، فعلاقاته حسية غير انفعالية؛ وكل هيئة وضع ولا عكس، والوضع هو الحال عند النحاة."},
+{n:26,cat:"الوضع",src:"المحاضرة 6",stem:"«زيد كان جالسًا ثم قام»",prompt:"ما الذي تغير فيه؟",options:[
+ {t:"الوضع",ok:true,why:"الهيئة تغيرت من جلوس إلى قيام، وحقيقته باقية؛ فالوضع ليس ملازمًا."},
+ {t:"الكيف",ok:false,why:"الصفة قد تكون ملازمة للجوهر، والجلوس ليس صفة ملازمة بل هيئة عارضة."},
+ {t:"الجوهر",ok:false,why:"حقيقته لم تتغير؛ هو هو قبل القيام وبعده."},
+ {t:"الكم",ok:false,why:"لا مقدار تغير في المثال."}],
+ rule:"<b>القاعدة:</b> الصفة قد تكون ملازمة للجوهر، أما الوضع فليس ملازمًا."},
+{n:27,cat:"الوضع",src:"المحاضرة 6",multi:true,stem:"«الحصان الطويل أبيضُ اللون جالس»",prompt:"اختر كل المقولات الحاضرة في هذا الوصف (أكثر من جواب).",options:[
+ {t:"الكم",ok:true,why:"الطول مقدار يقبل القسمة الوهمية، فهو كم متصل."},
+ {t:"الكيف",ok:true,why:"البياض صفة قائمة بالجوهر، فهو من الكيف."},
+ {t:"الوضع",ok:true,why:"الجلوس هيئة أجزاء الجسم ونسبتها، فهو وضع."},
+ {t:"المتى",ok:false,why:"لا زمن مخصوص في العبارة."},
+ {t:"الملك",ok:false,why:"لا إحاطة ولا انتقال في الوصف."}],
+ rule:"<b>القاعدة:</b> مثال المحاضرة: طول الشيء في باب الكم، ولونه في باب الكيف، وجلوسه في باب الوضع."},
+{n:28,cat:"الملك",src:"المحاضرة 12",stem:"وديعة تركتها عند صديق",prompt:"أي قسم من الملك؟",options:[
+ {t:"ملك حقيقي تام",ok:false,why:"شرطاه الإحاطة والانتقال، والوديعة لم تنتقل معك."},
+ {t:"ملك إضافي ناقص",ok:true,why:"الملك الشرعي مع الإحاطة المعنوية: هي في ملكك ولو لم تنتقل معك."},
+ {t:"إضافة",ok:false,why:"الإضافة نسبة متكررة بين متضايفين، لا هيئة إحاطة وانتقال."},
+ {t:"أين",ok:false,why:"الأين نسبة إلى محل المماسة، والوديعة مسألة تصرف وإحاطة."}],
+ rule:"<b>القاعدة:</b> الملك هيئة تعرض للشيء بسبب ما يحيط به أو ببعضه وينتقل بانتقاله."},
+{n:29,cat:"الملك",src:"المحاضرة 12",stem:"أي مثال يطابق الملك الحقيقي التام؟",prompt:"اختر الواحد الصحيح.",options:[
+ {t:"جلدك",ok:true,why:"محاط بك وينتقل معك أينما ذهبت، ففيه الإحاطة والانتقال معًا."},
+ {t:"الوديعة عند صديق",ok:false,why:"فيها إحاطة معنوية بلا انتقال، فهي ملك إضافي ناقص."},
+ {t:"الأبوة",ok:false,why:"نسبة متكررة من باب الإضافة، لا ملك."},
+ {t:"الكتاب في البيت",ok:false,why:"هيئة مكانية، أي أين."}],
+ rule:"<b>القاعدة:</b> شرطا الملك التام: الإحاطة والانتقال."},
+{n:30,cat:"الملك",src:"المحاضرة 12",stem:"الملك عند اليونان وعند المسلمين",prompt:"أي تعبير صحيح؟",options:[
+ {t:"اليونان: انتقال وإحاطة حسية؛ المسلمون: الملك الشرعي زائد الإحاطة المعنوية",ok:true,why:"هذا هو الفرق الذي ورد في المحاضرة بين الاعتبارين."},
+ {t:"اليونان: ملك شرعي؛ المسلمون: إحاطة حسية",ok:false,why:"هذا مقلوب تمامًا."},
+ {t:"كلاهما يشترط الانتقال الحسي فقط",ok:false,why:"المسلمون يعتبرون الملك الشرعي مع الإحاطة المعنوية."},
+ {t:"المسلمون لا يعدون الملك الشرعي ملكًا",ok:false,why:"بل يدخل في الملك الإضافي الناقص، فالشرع يعد الوديعة ملكًا لك."}],
+ rule:"<b>القاعدة:</b> الملك المنطقي مخالف للملك القانوني الوضعي والشرعي؛ والموجود الشرعي أقوى من الموجود الحسي."},
+{n:31,cat:"الفعل والانفعال",src:"المحاضرة 12",stem:"«تسخين الماء»",prompt:"أي مقولة أو مقولتان؟",options:[
+ {t:"فعل فقط",ok:false,why:"التسخين فعل، لكن التسخن انفعال يقع في الماء في الوقت نفسه."},
+ {t:"فعل وانفعال في آن واحد",ok:true,why:"الشيء الواحد باعتبار نسبته إلى الفاعل فعل، وباعتبار المحل انفعال؛ وهما متلازمان."},
+ {t:"انفعال فقط",ok:false,why:"يهمل جهة الفاعل، والتسخين أثر يحدثه المسخّن في الماء."},
+ {t:"وضع",ok:false,why:"الوضع هيئة أجزاء الجسم، لا أثر متدرج."}],
+ rule:"<b>القاعدة:</b> أن يفعل: هيئة بالنسبة إلى أثر يحدثه في محل على جهة التدرج؛ وأن ينفعل: بالنسبة إلى أثر يحدثه فاعل مخصوص على جهة التدرج."},
+{n:32,cat:"الفعل والانفعال",src:"المحاضرة 12",stem:"«مات فلان»",prompt:"لماذا لا يندرج في أن يفعل وأن ينفعل؟",options:[
+ {t:"لأنه لا يحدث بالتدرج",ok:true,why:"الموت يقع دفعة، وقيد التدرج مهم: ما لا يحدث بالتدرج لا يندرج في المقولتين."},
+ {t:"لأنه عرض",ok:false,why:"العرض يقال في الموضوع، والسؤال هنا عن المقولة لا عن الحمل."},
+ {t:"لأنه ملك",ok:false,why:"الملك هيئة إحاطة وانتقال، والموت ليس كذلك."},
+ {t:"لأنه كم",ok:false,why:"لا مقدار في الموت يقبل القسمة الوهمية."}],
+ rule:"<b>القاعدة:</b> قيد التدرج هو الذي يدخل الفعل والانفعال، وبدونه يخرج المثال من المقولتين."},
+{n:33,cat:"الفعل والانفعال",src:"المحاضرة 12",stem:"المقولات العشر باعتبار اللغة",prompt:"الفعل والانفعال باعتبار اللغة:",options:[
+ {t:"فعليتان",ok:true,why:"هما المقولتان الفعليتان الوحيدتان؛ والاسمية أربع، والحرفية ثلاث."},
+ {t:"اسميتان",ok:false,why:"الاسمية أربع: الجوهر، الكم، الكيف، الوضع."},
+ {t:"حرفيتان",ok:false,why:"الحرفية ثلاث: الأين والمتى بـ«في»، والإضافة بـ«من»."},
+ {t:"لا قسم لهما",ok:false,why:"بل لهما قسم صريح في التقسيم اللغوي."}],
+ rule:"<b>القاعدة:</b> أربع اسمية (الجوهر، الكم، الكيف، الوضع)، اثنتان فعليتان (الفعل، الانفعال)، ثلاث حرفية (الأين والمتى بـ«في»، الإضافة بـ«من»)."}
+];
+/* ====== الأسئلة ====== */
+const LET=['أ','ب','ج','د','هـ','و'];
+const TOTAL=Q.length;
+const st={done:0,ok:0,miss:[]};
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.innerHTML=txt;return e;}
+const qs=document.getElementById('qs');
+
+Q.forEach(function(q){
+  var card=h('div','qcard');
+  var top=h('div','qtop');
+  top.appendChild(h('span','qnum','السؤال '+q.n));
+  top.appendChild(h('span','qcat',q.cat));
+  top.appendChild(h('span','qsrc',q.src));
+  card.appendChild(top);
+  card.appendChild(h('div','stem',q.stem));
+  card.appendChild(h('div','prompt',q.prompt));
+
+  var hidden=h('div','hidden-box');
+  hidden.appendChild(h('p',null,'الاختيارات مخفية. فكّر في جوابك أولًا، ثم اكشفها.'));
+  var rb=h('button','reveal','إظهار الاختيارات');
+  hidden.appendChild(rb);
+  card.appendChild(hidden);
+
+  var opts=h('div','opts');
+  card.appendChild(opts);
+  var vbox=h('div','vbox');
+  card.appendChild(vbox);
+  var rule=h('div','rule',q.rule);
+  card.appendChild(rule);
+
+  var picked=[]; var answered=false; var btnEls=[];
+  rb.onclick=function(){hidden.style.display='none';opts.classList.add('on');};
+
+  q.options.forEach(function(o,i){
+    var b=h('button','opt');
+    b.innerHTML='<span class="letter">'+LET[i]+'</span><span class="pick">اختيارك</span>'+o.t+'<span class="verdict"></span><div class="why">'+o.why+'</div>';
+    b.onclick=function(){
+      if(answered)return;
+      if(q.multi){
+        var k=picked.indexOf(i);
+        if(k>=0){picked.splice(k,1);b.classList.remove('picked');}
+        else{picked.push(i);b.classList.add('picked');}
+        return;
+      }
+      picked=[i]; b.classList.add('picked'); finish();
+    };
+    opts.appendChild(b); btnEls.push(b);
+  });
+
+  var checkBtn=null;
+  if(q.multi){
+    checkBtn=h('button','checkbtn','تحقّق من الجواب');
+    opts.appendChild(checkBtn);
+    checkBtn.onclick=function(){
+      if(answered)return;
+      if(!picked.length){vbox.className='vbox on bad';vbox.innerHTML='اختر جوابًا واحدًا على الأقل ثم تحقّق.';return;}
+      finish();
+    };
+  }
+
+  function finish(){
+    answered=true;
+    if(checkBtn)checkBtn.style.display='none';
+    var correctIdx=[];
+    q.options.forEach(function(o,i){if(o.ok)correctIdx.push(i);});
+    var allOk=true;
+    correctIdx.forEach(function(i){if(picked.indexOf(i)<0)allOk=false;});
+    picked.forEach(function(i){if(!q.options[i].ok)allOk=false;});
+
+    q.options.forEach(function(o,i){
+      var b=btnEls[i]; b.disabled=true; b.classList.add('reveal-why');
+      var v=b.querySelector('.verdict');
+      if(o.ok){b.classList.add('correct');v.textContent='صحيح';}
+      else if(picked.indexOf(i)>=0){b.classList.add('wrong');v.textContent='خطأ';}
+      else {b.classList.add('neutral');v.textContent='ليست الجواب';}
+    });
+
+    var corrTxt=correctIdx.map(function(i){return '«'+q.options[i].t+'»';}).join(' و ');
+    var myTxt=picked.map(function(i){return '«'+q.options[i].t+'»';}).join(' و ');
+    if(allOk){
+      vbox.className='vbox on good';
+      vbox.innerHTML='<b>إجابة صحيحة.</b> '+(q.multi?'اخترت '+myTxt+'، وكلها حاضرة. ':'')+q.options[correctIdx[0]].why+(correctIdx.length>1?' وقد اجتمعت في المثال أكثر من مقولة، فلا يصح إهمال واحدة منها.':'');
+      st.ok++;
+    } else {
+      vbox.className='vbox on bad';
+      var wrongWhys=picked.filter(function(i){return !q.options[i].ok;}).map(function(i){return q.options[i].why;}).join(' ');
+      var missed=correctIdx.filter(function(i){return picked.indexOf(i)<0;}).map(function(i){return '«'+q.options[i].t+'»';}).join(' و ');
+      var extra='';
+      if(!wrongWhys&&missed)extra='لكنك أهملت '+missed+'، وهي حاضرة في المثال. ';
+      vbox.innerHTML='<b>إجابتك غير صحيحة:</b> اخترت '+myTxt+'. '+wrongWhys+' '+extra+'<b>الجواب:</b> '+corrTxt+'. '+q.options[correctIdx[0]].why;
+      st.miss.push(q);
+    }
+    rule.classList.add('on');
+    st.done++;
+    update();
+  }
+});
+
+function update(){
+  document.getElementById('tally').textContent='أُجبت '+st.done+' من '+TOTAL+' · صحيح '+st.ok;
+  document.getElementById('pfill').style.width=(st.done/TOTAL*100)+'%';
+  if(st.done===TOTAL){
+    var r=document.getElementById('result');
+    r.style.display='block';
+    document.getElementById('rscore').innerHTML=st.ok+' / '+TOTAL;
+    var p=Math.round(st.ok/TOTAL*100);
+    document.getElementById('rmsg').textContent=p>=90?'متمكن من المقولات: تفرّق بينها من المثال لا من التعريف.':(p>=70?'جيد، لكن راجع المقولات التي أخطأت فيها؛ الفرق بينها دقيق.':'راجع المحاضرات 6 و9 و12، ثم أعد الاختبار.');
+    document.getElementById('rmiss').innerHTML=st.miss.length?'<b>راجع هذه الأسئلة:</b> '+st.miss.map(function(q){return 'السؤال '+q.n+' ('+q.cat+')';}).join(' · '):'<b>ما أخطأت في سؤال واحد.</b>';
+  }
+}
+</script>
+</body>
+</html>
